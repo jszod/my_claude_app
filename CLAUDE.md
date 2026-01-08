@@ -89,3 +89,39 @@ The ClaudeCode SDK requires authentication via:
 - **Sessions**: Backed by GenServers, sessions maintain conversation context and are supervised for fault tolerance
 - **Production**: Use `ClaudeCode.Supervisor` to supervise sessions in production apps
 - **Phoenix Integration**: Sessions can be named and accessed globally (`:assistant`, `:code_reviewer`, etc.)
+
+## Project Status
+
+**Current State**: Bootstrap/demo project
+- Fresh Elixir application with ClaudeCode SDK integrated
+- Only contains the default `MyClaudeApp.hello/0` example function
+- No real functionality implemented yet
+- Ready for development of actual AI agent features
+
+**Repository**: https://github.com/jszod/my_claude_app
+
+## Common Gotchas
+
+1. **Module naming conflict**: The project initially had naming conflicts because:
+   - The app was named `:claude_code` (same as the dependency)
+   - This caused "redefining module ClaudeCode.MixProject" errors
+   - **Solution**: Renamed to `:my_claude_app` / `MyClaudeApp` module
+
+2. **Response struct printing**:
+   - `ClaudeCode.query/2` returns a `ResultMessage` struct
+   - `IO.puts(response)` will fail with "protocol String.Chars not implemented"
+   - **Solution**: Use `response.result` to get the actual text
+
+3. **Elixir version requirement**:
+   - ClaudeCode requires Elixir 1.18+
+   - Use asdf to upgrade: `asdf install elixir 1.18.4-otp-27` then `asdf set -u elixir 1.18.4-otp-27`
+
+## Potential Next Steps
+
+Some ideas for extending this project:
+- Build a custom AI agent with specific system prompts and tools
+- Integrate with Phoenix/LiveView for web-based chat interface
+- Add custom MCP tools using Hermes
+- Implement supervised sessions for production use
+- Create tool callbacks for logging/analytics
+- Add tests using ClaudeCode.Test stubs
