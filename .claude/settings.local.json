@@ -1,7 +1,8 @@
 {
   "permissions": {
     "allow": [
-      "Bash(iex -S mix:*)"
+      "Bash(iex -S mix:*)",
+      "Bash(wc:*)"
     ]
   }
 }
